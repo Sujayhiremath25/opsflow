@@ -1,43 +1,18 @@
-import{useEffect,useState} from "react";
-
-type HeathResponse = {
-  status:string;
-  message?: string;
-  database: string;
-};
+import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
+import Dashboard from "./pages/Dashboard";
+import "./App.css";
 
 function App(){
-  const [health , setHealth] = useState<HeathResponse | null>(null);
-  const [error , setError] = useState("");
-
-  useEffect(()=>{
-    fetch("http://127.0.0.1:8000/api/health/")
-    .then((response)=>{
-      if (!response.ok){
-        throw new Error("Backend or database connection failed");
-      }
-
-      return response.json();
-    })
-    .then((data:HeathResponse)=>setHealth(data))
-    .catch((err:Error) => setError(err.message));
-  },[]);
-
   return (
-    <div>
-      <h1>OpsFlow</h1>
-      <h2>System Health</h2>
+    <div className="app-container">
 
-      {health &&(
-        <>
-          <p>API:{health.status}</p>
-          <p>Database:{health.database}</p>
-        </>
-      )}
-
-      {error && <p>{error}</p> }
+      <Sidebar/>
+      <main className="main-content">
+        <Header/>
+        <Dashboard/>
+      </main>
     </div>
   );
 }
-
 export default App;
