@@ -1,23 +1,44 @@
-import Sidebar from "./components/Sidebar";
-import Header from "./components/Header";
+import { BrowserRouter,Routes,Route,Navigate } from "react-router-dom";
+
+import MainLayout from "./layouts/MainLayout";
+
 import Dashboard from "./pages/Dashboard";
-import { useState } from "react";
+import Projects from "./pages/Projects";
+import Tasks from "./pages/Tasks";
+import Employees from "./pages/Employees";
+import Tickets from "./pages/Tickets";
+import Reports from "./pages/Reports";
+
+
 import "./App.css";
 
 function App() {
-    const [showSidebar, setShowSidebar] = useState(true);
+   
 
     return (
-        <div className="app-container">
-            <div className={`sidebar-wrapper ${showSidebar ? "open" : "closed"}`}>
-                <Sidebar />
-            </div>
+      <BrowserRouter>
+        <Routes>
 
-            <main className="main-content">
-                <Header onToggleSidebar={() => setShowSidebar(!showSidebar)} />
-                <Dashboard />
-            </main>
-        </div>
+          <Route element={<MainLayout />}>
+
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+            <Route path="/dashboard" element={<Dashboard />} />
+
+            <Route path="/projects" element={<Projects />} />
+
+            <Route path="/tasks" element={<Tasks />} />
+
+            <Route path="/employees" element={<Employees />} />
+
+            <Route path="/tickets" element={<Tickets />} />
+
+            <Route path="/reports" element={<Reports />} />
+
+          </Route>
+
+        </Routes>
+      </BrowserRouter>
     );
 }
 

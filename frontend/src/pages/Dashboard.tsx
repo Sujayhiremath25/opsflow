@@ -1,5 +1,6 @@
 import { useState } from "react";
 import StatCard from "../components/StatCard";
+import BackendStatus from "../components/BackendStatus";
 
 function Dashboard() {
     const dashboardTitle = "OpsFlow Dashboard";
@@ -109,7 +110,7 @@ function Dashboard() {
                         <p>No projects found</p>
                     )}
             </div>
-
+            <BackendStatus />
         </div>
     );
 }

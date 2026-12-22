@@ -1,17 +1,20 @@
-function Sidebar(){
-    return (
-        <aside className="sidebar">
-            <h2>OpsFlow</h2>
+import { NavLink } from "react-router-dom";
 
-            <nav>
-                <a href="#">Dashboard</a>
-                <a href="#">Projects</a>
-                <a href="#">My Tasks</a>
-                <a href="#">Employees</a>
-                <a href="#">Helpdesk</a>
-                <a href="#">Reports</a>
-            </nav>
-        </aside>
-    );
+function Sidebar() {
+  return (
+    <aside className="sidebar">
+      <h2>OpsFlow</h2>
+
+      <nav>
+        <NavLink to="/dashboard">Dashboard</NavLink>
+        <NavLink to="/projects">Projects</NavLink>
+        <NavLink to="/tasks">My Tasks</NavLink>
+        <NavLink to="/employees">Employees</NavLink>
+        <NavLink to="/tickets">Helpdesk</NavLink>
+        <NavLink to="/reports">Reports</NavLink>
+      </nav>
+    </aside>
+  );
 }
+
 export default Sidebar;
