@@ -19,6 +19,26 @@ body {
     min-height: 100vh;
 }
 
+/* Smooth Sidebar Animation */
+.sidebar-wrapper {
+    width: 240px;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s ease;
+}
+
+.sidebar-wrapper.closed {
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar-wrapper .sidebar {
+    width: 240px; /* Keeps inner text from squishing while sliding */
+    height: 100%;
+}
+
 /* Sidebar */
 .sidebar {
     width: 240px;
@@ -41,7 +61,9 @@ body {
 }
 
 .sidebar a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: #a1a1aa;
     text-decoration: none;
     font-size: 0.9rem;
@@ -53,7 +75,8 @@ body {
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.sidebar a:hover {
+.sidebar a:hover,
+.sidebar a.active {
     background-color: rgba(124, 58, 237, 0.14);
     color: #ffffff;
     border-left-color: #8b5cf6;
@@ -70,17 +93,54 @@ body {
 /* Header */
 .header {
     background-color: #ffffff;
-    padding: 20px 32px;
+    padding: 16px 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #e4e4e7;
 }
 
-.header p {
+.header-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+}
+
+.header-left h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #09090b;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.header-left p {
     color: #71717a;
-    font-size: 0.875rem;
-    margin-top: 4px;
+    font-size: 0.8125rem;
+    margin: 2px 0 0 0;
+}
+
+.sidebar-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 8px;
+    color: #18181b;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    background-color: #f4f4f5;
+    border-color: #d4d4d8;
 }
 
 /* Dashboard */
@@ -88,6 +148,7 @@ body {
     padding: 32px;
     max-width: 1400px;
     width: 100%;
+    text-align: left;
 }
 
 .dashboard > h2 {
@@ -98,38 +159,40 @@ body {
     margin-bottom: 20px;
 }
 
-/* Stats Grid */
+/* Stats Grid — 5 equal columns so no orphan card on desktop */
 .stats-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
 }
 
 .stat-card {
     background-color: #ffffff;
-    padding: 24px;
+    padding: 20px;
     border-radius: 10px;
     border: 1px solid #e4e4e7;
     box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .stat-card:hover {
     border-color: #8b5cf6;
     box-shadow: 0 4px 14px rgba(124, 58, 237, 0.1);
+    transform: translateY(-1px);
 }
 
 .stat-card p {
     color: #71717a;
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font-size: 0.75rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
 
 .stat-card h2 {
-    margin-top: 12px;
-    margin-bottom: 0;
+    margin-top: 10px;
+    margin-bottom: 4px;
     font-size: 1.875rem;
     font-weight: 600;
     letter-spacing: -0.03em;
@@ -137,10 +200,122 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
+.stat-card small {
+    display: block;
+    color: #71717a;
+    font-size: 0.8rem;
+}
+
+/* Global Buttons */
+button {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #d4d4d8;
+    background-color: #ffffff;
+    color: #18181b;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+button:hover {
+    background-color: #f4f4f5;
+    border-color: #a1a1aa;
+}
+
+button.primary {
+    background-color: #6d28d9;
+    color: #ffffff;
+    border-color: #6d28d9;
+}
+
+button.primary:hover {
+    background-color: #5b21b6;
+    border-color: #5b21b6;
+}
+
+/* Projects Section */
+.projects-section {
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+}
+
+.projects-section h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #09090b;
+    margin-bottom: 16px;
+}
+
+.project-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f4f4f5;
+    gap: 16px;
+}
+
+.project-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.project-row h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #18181b;
+}
+
+.project-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-in-progress {
+    background-color: #ede9fe;
+    color: #5b21b6;
+}
+
+.status-completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
 /* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
+    .stats-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
     .stats-container {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-row {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 
@@ -149,7 +324,16 @@ body {
         flex-direction: column;
     }
 
-    .sidebar {
+    .sidebar-wrapper {
+        width: 100%;
+    }
+
+    .sidebar-wrapper.closed {
+        display: none;
+    }
+
+    .sidebar,
+    .sidebar-wrapper .sidebar {
         width: 100%;
         padding: 16px 20px;
         border-right: none;
@@ -162,7 +346,7 @@ body {
     }
 
     .sidebar a {
-        display: inline-block;
+        display: inline-flex;
         margin-right: 8px;
         margin-bottom: 0;
         padding: 8px 10px;
@@ -170,16 +354,14 @@ body {
         border-bottom: 2px solid transparent;
     }
 
-    .sidebar a:hover {
+    .sidebar a:hover,
+    .sidebar a.active {
         border-left-color: transparent;
         border-bottom-color: #8b5cf6;
     }
 
     .header {
         padding: 16px 20px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
     }
 
     .dashboard {
