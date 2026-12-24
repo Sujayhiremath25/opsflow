@@ -374,7 +374,7 @@ button.primary:hover {
 }
 
 
-
+/* backend status check */
 .backend-status {
   background: white;
   padding: 20px;
@@ -388,4 +388,177 @@ button.primary:hover {
 
 .backend-status p {
   margin-bottom: 8px;
+}
+
+
+
+
+/* project form */
+
+.page-content {
+    padding: 32px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+    .page-content {
+        padding: 20px;
+    }
+}
+
+
+
+
+.project-form {
+  background-color: #ffffff;
+  padding: 28px;
+  border-radius: 10px;
+  margin: 25px auto 0; /* Centers the form horizontally */
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+}
+
+.project-form h2,
+.project-form h3 {
+  color: #09090b;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.project-form label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #3f3f46;
+}
+
+.project-form input,
+.project-form textarea,
+.project-form select {
+  padding: 10px 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #09090b;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.project-form input:focus,
+.project-form textarea:focus,
+.project-form select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.project-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.project-form button,
+.project-card button {
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* Primary purple submit button in the form */
+.project-form button[type="submit"],
+.project-form button {
+  background-color: #6d28d9;
+  color: #ffffff;
+  border: 1px solid #6d28d9;
+}
+
+.project-form button[type="submit"]:hover,
+.project-form button:hover {
+  background-color: #5b21b6;
+  border-color: #5b21b6;
+}
+
+/* Secondary outline buttons inside project cards */
+.project-card button {
+  background-color: #ffffff;
+  color: #18181b;
+  border: 1px solid #d4d4d8;
+  margin-top: 8px;
+}
+
+.project-card button:hover {
+  background-color: #f4f4f5;
+  border-color: #8b5cf6;
+  color: #6d28d9;
+}
+
+.project-list {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Cards in a row */
+  gap: 16px;
+}
+
+/* Keeps "All Projects ()" on its own full-width line above the cards */
+.project-list > h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #09090b;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.project-card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.project-card:hover {
+  border-color: #8b5cf6;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.1);
+  transform: translateY(-1px);
+}
+
+.project-card h3,
+.project-card h4 {
+  color: #09090b;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.project-card p {
+  color: #52525b;
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+
+.error-message {
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 15px auto 0;
+  max-width: 600px;
+  font-size: 0.875rem;
+  font-weight: 500;
 }

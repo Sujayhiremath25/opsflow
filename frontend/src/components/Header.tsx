@@ -28,8 +28,8 @@ function Header({ onToggleSidebar }: HeaderProps) {
                     </svg>
                 </button>
                 <div>
-                    <h3>Dashboard</h3>
-                    <p>Welcome to OpsFlow</p>
+                    
+                    <h3>Welcome to OpsFlow</h3>
                 </div>
             </div>
 
