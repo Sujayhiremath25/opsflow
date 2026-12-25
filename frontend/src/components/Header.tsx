@@ -1,8 +1,12 @@
+import { useAuth } from "../context/AuthContext";
+
 type HeaderProps = {
     onToggleSidebar: () => void;
 };
 
 function Header({ onToggleSidebar }: HeaderProps) {
+    const { user } = useAuth();
+
     return (
         <header className="header">
             <div className="header-left">
@@ -34,7 +38,7 @@ function Header({ onToggleSidebar }: HeaderProps) {
             </div>
 
             <div className="header-right">
-                <span>Admin</span>
+                <span>{user?.username}</span>
             </div>
         </header>
     );

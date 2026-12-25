@@ -562,3 +562,203 @@ button.primary:hover {
   font-size: 0.875rem;
   font-weight: 500;
 }
+
+
+
+
+
+
+
+
+
+
+/* Full-Screen Split Page (Edge-to-Edge) */
+.auth-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end; /* Keeps the form on the right side */
+    align-items: stretch;
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+}
+
+/* Left 60% Black & Purple Fluid/Orb Artwork Panel */
+.auth-container::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100vh;
+    background:
+        /* Glowing purple/violet 3D fluid orbs */
+        radial-gradient(ellipse 38% 28% at 38% 38%, #c084fc 0%, #7c3aed 40%, rgba(15, 15, 20, 0) 72%),
+        radial-gradient(circle at 78% 18%, #a855f7 0%, #6d28d9 32%, rgba(15, 15, 20, 0) 60%),
+        radial-gradient(ellipse 46% 32% at 72% 84%, #9333ea 0%, #4c1d95 45%, rgba(15, 15, 20, 0) 74%),
+        radial-gradient(circle at 12% 72%, #8b5cf6 0%, #2e1065 44%, rgba(9, 9, 11, 0) 70%),
+        radial-gradient(circle at 52% 54%, rgba(192, 132, 252, 0.45) 0%, rgba(15, 15, 20, 0) 52%),
+        /* Deep black-purple base */
+        linear-gradient(155deg, #09090b 0%, #160a2c 45%, #2e1065 100%);
+    pointer-events: none;
+}
+
+/* Subtle diagonal accent lines on the left panel */
+.auth-container::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100vh;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(192, 132, 252, 0.06) 0px,
+        rgba(192, 132, 252, 0.06) 2px,
+        transparent 2px,
+        transparent 14px
+    );
+    pointer-events: none;
+}
+
+/* Right 40% Clean White Form Panel */
+.auth-form {
+    position: relative;
+    z-index: 1;
+    width: 40%;
+    min-height: 100vh;
+    background-color: #ffffff;
+    padding: 48px 56px;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* Heading */
+.auth-form h2,
+.auth-form h3 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #5b21b6;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+/* Minimal Underline Inputs */
+.auth-form input {
+    width: 100%;
+    padding: 12px 4px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #09090b;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1.5px solid #d4d4d8;
+    border-radius: 0;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.auth-form input::placeholder {
+    color: #a1a1aa;
+}
+
+.auth-form input:focus {
+    border-bottom-color: #7c3aed;
+}
+
+/* Pill-Shaped Purple Gradient Button */
+.auth-form button {
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #6d28d9 0%, #9333ea 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(109, 40, 217, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.auth-form button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(124, 58, 237, 0.48);
+    opacity: 0.96;
+}
+
+/* Footer text & links */
+.auth-form p {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: #71717a;
+    text-align: center;
+}
+
+.auth-form a {
+    color: #7c3aed;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-form a:hover {
+    text-decoration: underline;
+}
+
+/* Error Message */
+.error-message {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Mobile & Tablet: Full-width form */
+@media (max-width: 900px) {
+    .auth-container::before,
+    .auth-container::after {
+        display: none;
+    }
+
+    .auth-form {
+        width: 100%;
+        padding: 36px 24px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
