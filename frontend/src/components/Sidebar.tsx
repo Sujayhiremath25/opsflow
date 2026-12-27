@@ -1,8 +1,14 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function Sidebar() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = ()=> {
+    logout();
+    navigate("/login",{ replace:true });
+  };
 
   return (
     <aside className="sidebar">
@@ -25,7 +31,7 @@ function Sidebar() {
         )}
       </nav>
 
-      <button onClick={logout}>Logout</button>
+      <button onClick={handleLogout}>Logout</button>
     </aside>
   );
 }
