@@ -1,23 +1,36 @@
 import { Outlet } from "react-router-dom";
+import { useState, type MouseEvent } from "react";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
-import { useState } from "react";
+
+// Same breakpoint as the CSS
+const isMobile = () => window.matchMedia("(max-width: 640px)").matches;
 
 function MainLayout() {
-  const [showSidebar, setShowSidebar] = useState(true);
+  const [showSidebar, setShowSidebar] = useState(() => !isMobile());
 
-    return (
-        <div className="app-container">
-            <div className={`sidebar-wrapper ${showSidebar ? "open" : "closed"}`}>
-                <Sidebar />
-            </div>
+  const handleSidebarClick = (e: MouseEvent<HTMLDivElement>) => {
+    const tappedLink = (e.target as HTMLElement).closest("a");
+    if (tappedLink && isMobile()) {
+      setShowSidebar(false);
+    }
+  };
 
-            <main className="main-content">
-                <Header onToggleSidebar={() => setShowSidebar(!showSidebar)} />
-                <Outlet />
-            </main>
-        </div>
-    );
+  return (
+    <div className="app-container">
+      <div
+        className={`sidebar-wrapper ${showSidebar ? "open" : "closed"}`}
+        onClick={handleSidebarClick}
+      >
+        <Sidebar />
+      </div>
+
+      <main className="main-content">
+        <Header onToggleSidebar={() => setShowSidebar((open) => !open)} />
+        <Outlet />
+      </main>
+    </div>
+  );
 }
 
 export default MainLayout;
