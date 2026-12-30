@@ -22,7 +22,9 @@ interface Project {
 interface Employee {
   id: number;
   username: string;
-  role_display?: string;
+  email: string;
+  is_active: boolean;
+  role_display: string;
 }
 
 const columns: { title: string; status: TaskStatus }[] = [
@@ -52,6 +54,9 @@ export default function Tasks() {
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
 
+  const [employeeSearch, setEmployeeSearch] = useState("");
+  const [showEmployeeOptions, setShowEmployeeOptions] = useState(false);
+
   const [form, setForm] = useState<TaskFormData>({
     title: "",
     description: "",
@@ -78,7 +83,7 @@ export default function Tasks() {
         const employeeResponse = await api.get("/auth/employees/");
         setEmployees(
           employeeResponse.data.filter(
-            (employee: Employee) => employee.role_display === "Employee"
+            (employee: Employee) => employee.role_display === "EMPLOYEE" && employee.is_active
           )
         );
       }
@@ -152,6 +157,18 @@ export default function Tasks() {
   if (loading) {
     return <div className="tasks-loading">Loading tasks...</div>;
   }
+
+  const filteredEmployees = employees.filter((employee) =>
+  `${employee.username} ${employee.email}`
+    .toLowerCase()
+    .includes(employeeSearch.toLowerCase())
+  );
+
+  const selectedEmployee = employees.find(
+  (employee) => employee.id === form.assigned_to
+  );
+
+
 
   return (
     <main className="tasks-page">
@@ -345,25 +362,76 @@ export default function Tasks() {
               ))}
             </select>
 
-            <label>Assign employee</label>
-            <select
-              value={form.assigned_to ?? ""}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  assigned_to: e.target.value
-                    ? Number(e.target.value)
-                    : null,
-                })
-              }
-            >
-              <option value="">Unassigned</option>
-              {employees.map((employee) => (
-                <option key={employee.id} value={employee.id}>
-                  {employee.username}
-                </option>
-              ))}
-            </select>
+            <label>Assign Employee</label>
+
+            <div className="employee-selector">
+              <input
+                type="text"
+                placeholder="Search employees..."
+                value={
+                  showEmployeeOptions
+                    ? employeeSearch
+                    : selectedEmployee
+                      ? selectedEmployee.username
+                      : ""
+                }
+                onFocus={() => {
+                  setEmployeeSearch("");
+                  setShowEmployeeOptions(true);
+                }}
+                onChange={(e) => setEmployeeSearch(e.target.value)}
+              />
+
+              {showEmployeeOptions && (
+                <div className="employee-options">
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      setForm({ ...form, assigned_to: null });
+                      setShowEmployeeOptions(false);
+                      setEmployeeSearch("");
+                    }}
+                  >
+                    Unassigned
+                  </button>
+
+                  {filteredEmployees.map((employee) => (
+                    <button
+                      type="button"
+                      key={employee.id}
+                      className="employee-option"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => {
+                        setForm({
+                          ...form,
+                          assigned_to: employee.id,
+                        });
+                        setShowEmployeeOptions(false);
+                        setEmployeeSearch("");
+                      }}
+                    >
+                      <span className="employee-avatar">
+                        {employee.username.charAt(0).toUpperCase()}
+                      </span>
+
+                      <span className="employee-info">
+                        <strong>{employee.username}</strong>
+                        <small>{employee.email}</small>
+                      </span>
+
+                      {form.assigned_to === employee.id && (
+                        <span>✓</span>
+                      )}
+                    </button>
+                  ))}
+
+                  {filteredEmployees.length === 0 && (
+                    <p className="employee-empty">No employees found.</p>
+                  )}
+                </div>
+              )}
+            </div>
 
             <div className="form-row">
               <div>
