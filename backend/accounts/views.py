@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.contrib.auth.models import User
 
-from .permissions import IsAdminRole
+from .permissions import IsAdminRole , IsAdminOrManagerReadOnly
 from .serializers import RegisterSerializer,EmployeeSerializer
 
 # creates an employee account.
@@ -41,7 +41,7 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     ).order_by("username")
 
     serializer_class = EmployeeSerializer
-    permission_classes = [IsAdminRole]
+    permission_classes = [IsAdminOrManagerReadOnly]
 
     http_method_names = [
         "get",

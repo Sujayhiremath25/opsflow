@@ -210,3 +210,365 @@ button.primary:hover, .project-form button:hover, .auth-form button:hover { back
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+
+
+
+
+
+
+
+
+.tasks-page {
+  padding: 28px;
+  min-width: 0;
+  color: #202438;
+}
+
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.tasks-eyebrow {
+  color: #777f98;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.tasks-header h1 {
+  font-size: clamp(25px, 3vw, 32px);
+  margin: 8px 0;
+}
+
+.tasks-header p {
+  color: #858ba0;
+  margin: 0;
+  font-size: 14px;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.primary-button {
+  background: #6257e8;
+  color: white;
+}
+
+.primary-button:hover {
+  background: #5045d1;
+}
+
+.secondary-button {
+  background: #f0f1f6;
+  color: #34394d;
+}
+
+.task-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  background: white;
+  border: 1px solid #e9eaf1;
+  border-radius: 12px;
+  padding: 19px;
+}
+
+.summary-card span {
+  display: block;
+  color: #858ba0;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.summary-card strong {
+  font-size: 27px;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(245px, 1fr));
+  gap: 16px;
+  overflow-x: auto;
+  align-items: start;
+  padding-bottom: 15px;
+}
+
+.kanban-column {
+  min-width: 0;
+  background: #f4f5fa;
+  border-radius: 13px;
+  padding: 13px;
+  min-height: 350px;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 3px 2px;
+}
+
+.column-header h2 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.column-header span {
+  background: white;
+  border-radius: 7px;
+  padding: 4px 9px;
+  color: #737991;
+  font-size: 12px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  background: white;
+  border: 1px solid #e9eaf1;
+  border-radius: 11px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(30, 35, 70, 0.025);
+  min-width: 0;
+}
+
+.task-card-top,
+.task-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.priority-low,
+.priority-medium,
+.priority-high {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+
+.priority-low {
+  background: #e8f7ef;
+  color: #248451;
+}
+
+.priority-medium {
+  background: #fff4df;
+  color: #a66b08;
+}
+
+.priority-high {
+  background: #ffe9e9;
+  color: #c74747;
+}
+
+.delete-task,
+.modal-close {
+  border: 0;
+  background: transparent;
+  color: #9a9fb0;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.task-card h3 {
+  font-size: 14px;
+  margin: 14px 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.task-card p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #858ba0;
+  overflow-wrap: anywhere;
+}
+
+.task-project {
+  display: inline-block;
+  background: #f0efff;
+  color: #6257c9;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 10px;
+  margin: 5px 0 13px;
+}
+
+.task-card-footer {
+  color: #858ba0;
+  font-size: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f4;
+}
+
+.status-select {
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid #e6e7ee;
+  border-radius: 7px;
+  background: #fafaff;
+  color: #555b70;
+  font-size: 11px;
+}
+
+.empty-column {
+  text-align: center;
+  padding: 30px 8px;
+  color: #9a9fb0;
+  font-size: 12px;
+}
+
+.tasks-error {
+  padding: 12px 15px;
+  background: #fff0f0;
+  color: #bd4141;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.tasks-loading {
+  padding: 50px;
+  text-align: center;
+  color: #777f98;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 24, 45, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.task-modal {
+  width: min(100%, 510px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.15);
+}
+
+.modal-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.modal-heading h2 {
+  margin: 7px 0 0;
+  font-size: 21px;
+}
+
+.task-modal label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #50566b;
+  margin: 13px 0 7px;
+}
+
+.task-modal input,
+.task-modal textarea,
+.task-modal select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #e3e5ed;
+  border-radius: 8px;
+  background: white;
+  color: #30364a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.task-modal textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+@media (max-width: 900px) {
+  .kanban-board {
+    grid-template-columns: repeat(4, minmax(230px, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .tasks-page {
+    padding: 17px;
+  }
+
+  .tasks-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 14px;
+  }
+
+  .summary-card strong {
+    font-size: 23px;
+  }
+
+  .kanban-board {
+    grid-template-columns: repeat(4, minmax(260px, 82vw));
+  }
+
+  .task-modal {
+    padding: 19px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

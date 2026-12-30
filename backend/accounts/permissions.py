@@ -43,3 +43,15 @@ class ProjectRolePermission(BasePermission):
             return False
 
         return False
+
+class IsAdminOrManagerReadOnly(BasePermission):
+    def has_permission(self, request, view):
+        if not request.user.is_authenticated:
+            return False
+
+        role = get_user_role(request.user)
+
+        if request.method in ["GET", "HEAD", "OPTIONS"]:
+            return role in ["ADMIN", "MANAGER"]
+
+        return role == "ADMIN"
