@@ -56,6 +56,10 @@ export default function Tasks() {
 
   const [employeeSearch, setEmployeeSearch] = useState("");
   const [showEmployeeOptions, setShowEmployeeOptions] = useState(false);
+  
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedProject, setSelectedProject] = useState("ALL");
+  const [selectedPriority, setSelectedPriority] = useState("ALL");
 
   const [form, setForm] = useState<TaskFormData>({
     title: "",
@@ -168,7 +172,24 @@ export default function Tasks() {
   (employee) => employee.id === form.assigned_to
   );
 
+  const filteredTasks = tasks.filter((task) => {
+    const matchesSearch =
+      task.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      task.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (task.assigned_to_username ?? "")
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase());
 
+    const matchesProject =
+      selectedProject === "ALL" ||
+      task.project === Number(selectedProject);
+
+    const matchesPriority =
+      selectedPriority === "ALL" ||
+      task.priority === selectedPriority;
+
+    return matchesSearch && matchesProject && matchesPriority;
+  });   
 
   return (
     <main className="tasks-page">
@@ -216,9 +237,54 @@ export default function Tasks() {
 
       {error && <div className="tasks-error">{error}</div>}
 
+      <div className="task-toolbar">
+        <div className="task-search">
+          <span>⌕</span>
+          <input
+            type="text"
+            placeholder="Search tasks, descriptions or employees..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+
+        <select
+          value={selectedProject}
+          onChange={(e) => setSelectedProject(e.target.value)}
+        >
+          <option value="ALL">All Projects</option>
+          {projects.map((project) => (
+            <option key={project.id} value={project.id}>
+              {project.title}
+            </option>
+          ))}
+        </select>
+
+        <select
+          value={selectedPriority}
+          onChange={(e) => setSelectedPriority(e.target.value)}
+        >
+          <option value="ALL">All Priorities</option>
+          <option value="HIGH">High Priority</option>
+          <option value="MEDIUM">Medium Priority</option>
+          <option value="LOW">Low Priority</option>
+        </select>
+
+        <button
+          className="secondary-button"
+          onClick={() => {
+            setSearchTerm("");
+            setSelectedProject("ALL");
+            setSelectedPriority("ALL");
+          }}
+        >
+          Reset
+        </button>
+      </div>
+
       <section className="kanban-board">
         {columns.map((column) => {
-          const columnTasks = tasks.filter(
+          const columnTasks = filteredTasks.filter(
             (task) => task.status === column.status
           );
 

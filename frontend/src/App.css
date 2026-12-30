@@ -648,3 +648,66 @@ button.primary:hover, .project-form button:hover, .auth-form button:hover { back
   color: #858ba0;
   text-align: center;
 }
+.task-toolbar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 190px 170px auto;
+  gap: 12px;
+  margin-bottom: 22px;
+  align-items: center;
+}
+
+.task-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: white;
+  border: 1px solid #e3e5ed;
+  border-radius: 9px;
+  padding: 0 12px;
+  min-width: 0;
+}
+
+.task-search span {
+  color: #858ba0;
+  font-size: 20px;
+}
+
+.task-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 11px 0;
+  font-size: 12px;
+}
+
+.task-toolbar select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #e3e5ed;
+  border-radius: 9px;
+  background: white;
+  color: #50566b;
+  font-size: 12px;
+}
+
+@media (max-width: 850px) {
+  .task-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .task-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .task-search {
+    grid-column: auto;
+  }
+}
