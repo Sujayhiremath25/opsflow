@@ -1,3 +1,17 @@
+import {
+  DndContext,
+  closestCorners,
+  PointerSensor,
+  TouchSensor,
+  KeyboardSensor,
+  useSensor,
+  useSensors,
+  useDraggable,
+  useDroppable,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+
+import { CSS } from "@dnd-kit/utilities";
 import { useEffect, useState } from "react";
 import {
   getTasks,
@@ -40,6 +54,73 @@ const priorityClass: Record<TaskPriority, string> = {
   HIGH: "priority-high",
 };
 
+function DraggableTaskCard({
+  id,
+  children,
+}: {
+  id: number;
+  children: React.ReactNode;
+}) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    isDragging,
+  } = useDraggable({
+    id,
+  });
+
+  const style: React.CSSProperties = {
+    transform: CSS.Translate.toString(transform),
+    opacity: isDragging ? 0.4 : 1,
+    position: "relative",
+    zIndex: isDragging ? 10 : 1,
+  };
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      <div className="drag-handle-row">
+        <button
+          type="button"
+          className="drag-handle"
+          {...listeners}
+          {...attributes}
+          aria-label="Drag task"
+          title="Drag to change task status"
+        >
+          ⠿
+        </button>
+      </div>
+
+      {children}
+    </div>
+  );
+}
+
+function DroppableColumn({
+  status,
+  children,
+}: {
+  status: TaskStatus;
+  children: React.ReactNode;
+}) {
+  const { setNodeRef, isOver } = useDroppable({
+    id: status,
+  });
+
+  return (
+    <div
+      ref={setNodeRef}
+      className={`kanban-column ${
+        isOver ? "kanban-column-over" : ""
+      }`}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function Tasks() {
   const { user } = useAuth();
 
@@ -49,6 +130,21 @@ export default function Tasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 6,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        delay: 180,
+        tolerance: 5,
+      },
+    }),
+    useSensor(KeyboardSensor)
+  );
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -191,6 +287,49 @@ export default function Tasks() {
     return matchesSearch && matchesProject && matchesPriority;
   });   
 
+    const handleDragEnd = async (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (!over) return;
+
+    const taskId = Number(active.id);
+    const newStatus = String(over.id) as TaskStatus;
+
+    const task = tasks.find((item) => item.id === taskId);
+
+    if (!task || task.status === newStatus) return;
+
+    const validStatus = columns.some(
+      (column) => column.status === newStatus
+    );
+
+    if (!validStatus) return;
+
+    const previousTasks = tasks;
+
+    // Update the UI immediately.
+    setTasks((currentTasks) =>
+      currentTasks.map((item) =>
+        item.id === taskId
+          ? { ...item, status: newStatus }
+          : item
+      )
+    );
+
+    setError("");
+
+    try {
+      // Save the new status in Django.
+      await updateTask(taskId, {
+        status: newStatus,
+      });
+    } catch {
+      // Restore the previous UI if the API fails.
+      setTasks(previousTasks);
+      setError("Could not move task. Please try again.");
+    }
+  };
+
   return (
     <main className="tasks-page">
       <header className="tasks-header">
@@ -281,7 +420,12 @@ export default function Tasks() {
           Reset
         </button>
       </div>
-
+      
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCorners}
+        onDragEnd={handleDragEnd}
+      >
       <section className="kanban-board">
         {columns.map((column) => {
           const columnTasks = filteredTasks.filter(
@@ -289,7 +433,7 @@ export default function Tasks() {
           );
 
           return (
-            <div className="kanban-column" key={column.status}>
+            <DroppableColumn key={column.status} status={column.status}>
               <div className="column-header">
                 <h2>{column.title}</h2>
                 <span>{columnTasks.length}</span>
@@ -297,7 +441,8 @@ export default function Tasks() {
 
               <div className="task-list">
                 {columnTasks.map((task) => (
-                  <article className="task-card" key={task.id}>
+                  <DraggableTaskCard key={task.id} id={task.id}>
+                    <article className="task-card">
                     <div className="task-card-top">
                       <span className={priorityClass[task.priority]}>
                         {task.priority}
@@ -355,6 +500,7 @@ export default function Tasks() {
                       ))}
                     </select>
                   </article>
+                </DraggableTaskCard>
                 ))}
 
                 {columnTasks.length === 0 && (
@@ -363,10 +509,11 @@ export default function Tasks() {
                   </div>
                 )}
               </div>
-            </div>
+            </DroppableColumn>
           );
         })}
       </section>
+      </DndContext>
 
       {showForm && (
         <div
