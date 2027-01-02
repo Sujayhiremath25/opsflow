@@ -130,6 +130,19 @@ export default function Tasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
+  
+  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+  const [isEditingTask, setIsEditingTask] = useState(false);
+  const [savingTask, setSavingTask] = useState(false);
+
+  const [editForm, setEditForm] = useState({
+    title: "",
+    description: "",
+    priority: "MEDIUM" as TaskPriority,
+    project: 0,
+    assigned_to: null as number | null,
+    due_date: "",
+  });
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -330,6 +343,48 @@ export default function Tasks() {
     }
   };
 
+  const openTaskDetails = (task: Task) => {
+      setSelectedTask(task);
+      setIsEditingTask(false);
+
+      setEditForm({
+        title: task.title,
+        description: task.description,
+        priority: task.priority,
+        project: task.project,
+        assigned_to: task.assigned_to,
+        due_date: task.due_date ?? "",
+      });
+    };
+    const handleEditTask = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!selectedTask) return;
+
+    try {
+      setSavingTask(true);
+      setError("");
+
+      const updatedTask = await updateTask(selectedTask.id, {
+        ...editForm,
+        due_date: editForm.due_date || null,
+      });
+
+      setTasks((current) =>
+        current.map((task) =>
+          task.id === updatedTask.id ? updatedTask : task
+        )
+      );
+
+      setSelectedTask(updatedTask);
+      setIsEditingTask(false);
+    } catch {
+      setError("Unable to update task. Please try again.");
+    } finally {
+      setSavingTask(false);
+    }
+  };
+
   return (
     <main className="tasks-page">
       <header className="tasks-header">
@@ -346,6 +401,236 @@ export default function Tasks() {
           >
             + Create Task
           </button>
+        )}
+        {selectedTask && (
+          <div
+            className="details-backdrop"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) {
+                setSelectedTask(null);
+                setIsEditingTask(false);
+              }
+            }}
+          >
+            <aside className="task-details-panel">
+              <div className="details-header">
+                <div>
+                  <span className="tasks-eyebrow">TASK DETAILS</span>
+                  <h2>{isEditingTask ? "Edit Task" : "Task Overview"}</h2>
+                </div>
+
+                <button
+                  className="modal-close"
+                  onClick={() => {
+                    setSelectedTask(null);
+                    setIsEditingTask(false);
+                  }}
+                  type="button"
+                >
+                  ×
+                </button>
+              </div>
+
+              {isEditingTask ? (
+                <form onSubmit={handleEditTask} className="details-form">
+                  <label>Task title</label>
+                  <input
+                    required
+                    maxLength={200}
+                    value={editForm.title}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        title: e.target.value,
+                      })
+                    }
+                  />
+
+                  <label>Description</label>
+                  <textarea
+                    value={editForm.description}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        description: e.target.value,
+                      })
+                    }
+                  />
+
+                  <label>Project</label>
+                  <select
+                    value={editForm.project}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        project: Number(e.target.value),
+                      })
+                    }
+                  >
+                    {projects.map((project) => (
+                      <option key={project.id} value={project.id}>
+                        {project.title}
+                      </option>
+                    ))}
+                  </select>
+
+                  <label>Assign employee</label>
+                  <select
+                    value={editForm.assigned_to ?? ""}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        assigned_to: e.target.value
+                          ? Number(e.target.value)
+                          : null,
+                      })
+                    }
+                  >
+                    <option value="">Unassigned</option>
+
+                    {employees.map((employee) => (
+                      <option key={employee.id} value={employee.id}>
+                        {employee.username} ({employee.email})
+                      </option>
+                    ))}
+                  </select>
+
+                  <label>Priority</label>
+                  <select
+                    value={editForm.priority}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        priority: e.target.value as TaskPriority,
+                      })
+                    }
+                  >
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="HIGH">High</option>
+                  </select>
+
+                  <label>Due date</label>
+                  <input
+                    type="date"
+                    value={editForm.due_date}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        due_date: e.target.value,
+                      })
+                    }
+                  />
+
+                  <div className="modal-actions">
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      onClick={() => setIsEditingTask(false)}
+                    >
+                      Cancel
+                    </button>
+
+                    <button
+                      type="submit"
+                      className="primary-button"
+                      disabled={savingTask}
+                    >
+                      {savingTask ? "Saving..." : "Save Changes"}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <>
+                  <div className="details-content">
+                    <span className={priorityClass[selectedTask.priority]}>
+                      {selectedTask.priority} PRIORITY
+                    </span>
+
+                    <h1>{selectedTask.title}</h1>
+
+                    <p className="details-description">
+                      {selectedTask.description || "No description provided."}
+                    </p>
+
+                    <div className="details-divider" />
+
+                    <div className="details-field">
+                      <span>Project</span>
+                      <strong>
+                        {getProjectName(selectedTask.project)}
+                      </strong>
+                    </div>
+
+                    <div className="details-field">
+                      <span>Assigned employee</span>
+                      <strong>
+                        {selectedTask.assigned_to_username
+                          ? `@${selectedTask.assigned_to_username}`
+                          : "Unassigned"}
+                      </strong>
+                    </div>
+
+                    <div className="details-field">
+                      <span>Status</span>
+                      <strong>
+                        {columns.find(
+                          (column) => column.status === selectedTask.status
+                        )?.title}
+                      </strong>
+                    </div>
+
+                    <div className="details-field">
+                      <span>Due date</span>
+                      <strong>
+                        {selectedTask.due_date
+                          ? new Date(
+                              selectedTask.due_date + "T00:00:00"
+                            ).toLocaleDateString()
+                          : "No deadline"}
+                      </strong>
+                    </div>
+
+                    <div className="details-field">
+                      <span>Created by</span>
+                      <strong>
+                        {selectedTask.created_by_username ?? "Unknown"}
+                      </strong>
+                    </div>
+
+                    <div className="details-field">
+                      <span>Created on</span>
+                      <strong>
+                        {new Date(selectedTask.created_at).toLocaleDateString()}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {canManage && (
+                    <div className="details-actions">
+                      <button
+                        className="secondary-button"
+                        onClick={() => setIsEditingTask(true)}
+                      >
+                        Edit Task
+                      </button>
+
+                      <button
+                        className="delete-detail-button"
+                        onClick={async () => {
+                          const id = selectedTask.id;
+                          await handleDelete(id);
+                          setSelectedTask(null);
+                        }}
+                      >
+                        Delete Task
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+            </aside>
+          </div>
         )}
       </header>
 
@@ -459,7 +744,13 @@ export default function Tasks() {
                       )}
                     </div>
 
-                    <h3>{task.title}</h3>
+                    <button
+                      type="button"
+                      className="task-title-button"
+                      onClick={() => openTaskDetails(task)}
+                    >
+                      {task.title}
+                    </button>
                     <p>{task.description || "No description provided."}</p>
 
                     <div className="task-project">
